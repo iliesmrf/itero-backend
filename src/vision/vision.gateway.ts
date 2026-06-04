@@ -31,13 +31,10 @@ export class VisionGateway implements OnGatewayConnection, OnGatewayDisconnect {
   handleDisconnect(client: Socket) {
     const meta = this.socketMeta.get(client.id);
     if (!meta) return;
-    this.visionService.leaveRoom(meta.room, meta.name).then(room => {
-      if (room) {
-        this.broadcast(meta.room, 'room:updated', room);
-        this.broadcast(meta.room, 'participant:left', { name: meta.name });
-      }
-    });
     this.socketMeta.delete(client.id);
+    // Don't remove from DB on disconnect — contributions must survive disconnects.
+    // Explicit room:leave is the only event that removes the participant from the DB.
+    this.broadcast(meta.room, 'participant:left', { name: meta.name });
   }
 
   private broadcast(roomCode: string, event: string, payload: any) {
