@@ -5,6 +5,9 @@ import { RetroModule } from './retro/retro.module';
 import { AuthModule } from './auth/auth.module';
 import { VaultModule } from './vault/vault.module';
 import { VaultService } from './vault/vault.service';
+import { PIModule } from './pi/pi.module';
+import { VisionModule } from './vision/vision.module';
+import { RoomsModule } from './rooms/rooms.module';
 
 @Module({
   imports: [
@@ -32,6 +35,9 @@ import { VaultService } from './vault/vault.service';
     }),
     AuthModule,
     RetroModule,
+    PIModule,
+    VisionModule,
+    RoomsModule,
   ],
 })
 export class AppModule {}
