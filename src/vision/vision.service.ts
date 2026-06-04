@@ -52,7 +52,7 @@ export class VisionService {
       votes: {},
       synthesis: {},
       createdAt: Date.now(),
-      expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000),
+      expiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
     });
 
     const saved = await room.save();
